@@ -6,8 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "predev": "rimraf dist && npx tsc",
-    "dev": "concurrently \"npx tsc -w\" \"nodemon dist/index.js\"",
-    "start": "rimraf dist && npx tsc && npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all && node dist/index.js"
+    "dev": "node init && concurrently \"npx tsc -w\" \"nodemon dist/index.js\"",
+    "start": "node init && rimraf dist && npx tsc && npx sequelize-cli db:migrate && npx sequelize-cli db:seed:all && node dist/index.js"
   },
   "repository": {
     "type": "git",
@@ -30,6 +30,7 @@
     "jsonwebtoken": "^9.0.1",
     "moment": "^2.29.4",
     "mysql2": "^3.6.0",
+    "node-fetch": "^3.3.2",
     "rimraf": "^3.0.2",
     "sequelize": "^6.32.1",
     "sequelize-cli": "^6.6.1",
